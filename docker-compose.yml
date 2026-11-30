@@ -1,0 +1,19 @@
+services:
+  upscale-ai-studio:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/studio/data
+      - ./models:/studio/models
+    environment:
+      - MAX_UPLOAD_MB=1024
+      - AI_TILE=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upscale AI Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--panel:#12151d;--panel2:#171b25;--line:#252b38;--muted:#858da0;--text:#f4f6fb;--blue:#6c8cff;--cyan:#62d7e8;--green:#63d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#1d2b50 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid #202532;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#0b0d12d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;font:700 19px 'Space Grotesk'} .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#668cff,#55d6e5);display:grid;place-items:center;color:#07101d;font-weight:900;font-size:19px}
+nav{display:flex;gap:26px;color:#aab1c1;font-size:13px}nav a{color:inherit;text-decoration:none}.status{font-size:12px;color:var(--green);display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+main{max-width:1280px;margin:auto;padding:54px 28px 80px}.eyebrow{color:#8da8ff;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+h1{font:700 clamp(34px,5vw,58px)/1.08 'Space Grotesk';letter-spacing:-2px;margin:14px 0 14px}h1 span{background:linear-gradient(90deg,#84a0ff,#65dbe5);background-clip:text;color:transparent}
+.sub{color:#9ba3b5;font-size:15px;max-width:680px;line-height:1.7}.hero{margin-bottom:36px}.workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:20px;align-items:start}
+.panel{background:linear-gradient(160deg,#171b25,#11141b);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0002}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panelhead h2{font:600 16px 'Space Grotesk';margin:0}.tag{font-size:10px;color:#91a9ff;background:#26365f66;border:1px solid #344879;padding:6px 9px;border-radius:20px}
+.tabs{display:flex;background:#0d1017;border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px;margin-bottom:18px}.tab{border:0;background:transparent;color:#8992a5;padding:10px 15px;border-radius:8px;cursor:pointer;flex:1;font:600 13px 'DM Sans'}.tab.active{background:#29385f;color:#dce5ff;box-shadow:inset 0 0 0 1px #526ba8}
+.drop{min-height:270px;border:1px dashed #46516a;border-radius:15px;background:linear-gradient(135deg,#171e2b,#121722);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;cursor:pointer;transition:.2s}.drop.drag{border-color:#7f9aff;background:#1a2740}.uploadicon{width:56px;height:56px;margin:0 auto 15px;border-radius:17px;background:#293b68;display:grid;place-items:center;color:#9bb2ff;font-size:26px}.drop h3{margin:0 0 7px;font:600 17px 'Space Grotesk'}.drop p{margin:0;color:#8993a8;font-size:12px;line-height:1.7}.browse{display:inline-block;margin-top:16px;background:#6c8cff;color:#081020;padding:10px 17px;border-radius:9px;font-weight:700;font-size:12px}.fileinfo{display:none;margin-top:14px;background:#0e121a;border:1px solid var(--line);padding:12px;border-radius:10px;justify-content:space-between;font-size:12px;color:#b8c0d0}
+.preview{margin-top:16px;display:none;background:#090c12;border-radius:12px;overflow:hidden;position:relative}.preview img,.preview video{width:100%;max-height:350px;object-fit:contain;display:block}.preview .label{position:absolute;top:10px;left:10px;background:#080b12cc;padding:6px 9px;border-radius:6px;font-size:10px;color:#cbd5ea}
+.sectionlabel{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#78849a;font-weight:700;margin:22px 0 13px}.selectrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:#9ca5b7;font-size:11px;margin:0 0 7px}.field select{width:100%;background:#0d1119;color:#e7ebf4;border:1px solid #2a3241;border-radius:9px;padding:11px;font:500 12px 'DM Sans';outline:none}
+.slider{margin:0 0 17px}.sliderhead{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}.sliderhead label{color:#bdc5d4}.val{color:#dce5ff;font-variant-numeric:tabular-nums;font-weight:700}input[type=range]{width:100%;accent-color:#7795ff;height:4px;cursor:pointer}
+.actions{display:flex;gap:10px;margin-top:22px}.primary,.secondary{border:0;border-radius:10px;padding:13px 15px;font:700 13px 'DM Sans';cursor:pointer}.primary{background:linear-gradient(100deg,#7592ff,#61d3e2);color:#07101d;flex:1}.primary:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#222a39;color:#c6d0e3}
+.progressbox{display:none;margin-top:18px;padding:15px;background:#0c111a;border:1px solid #283248;border-radius:12px}.progresshead{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}.progressbar{height:7px;background:#252d3b;border-radius:8px;overflow:hidden}.progressfill{height:100%;width:0;background:linear-gradient(90deg,#718fff,#60d7e6);transition:width .3s}.msg{font-size:11px;color:#8f9bb0;margin-top:9px}.result{display:none;margin-top:16px;padding:16px;border:1px solid #2b6653;background:#10251f;border-radius:12px}.result strong{color:#8de2b9;font-size:13px}.result a{display:inline-block;margin-top:12px;background:#63d6a1;color:#071710;text-decoration:none;font-weight:700;font-size:12px;padding:10px 15px;border-radius:8px}
+.note{font-size:11px;color:#747f93;line-height:1.6;margin-top:14px}.featurestrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.feature{padding:16px;border:1px solid var(--line);background:#11151d;border-radius:13px}.feature b{display:block;font:600 13px 'Space Grotesk';margin:8px 0 5px}.feature span{font-size:11px;color:#8791a5;line-height:1.5}.feature i{font-style:normal;color:#8faaff;font-size:17px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}nav{display:none}main{padding:35px 16px}.featurestrip{grid-template-columns:1fr}.panel{padding:17px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">✦</div>Upscale AI Studio</div><nav><a href="#studio">Studio</a><a href="#features">Funktionen</a><a href="#settings">Einstellungen</a></nav><div class="status"><span class="dot"></span><span id="health">System wird geprüft</span></div></header>
+<main>
+<section class="hero"><div class="eyebrow">AI-powered enhancement workspace</div><h1>Bring every pixel<br> <span>back to life.</span></h1><p class="sub">Verwandle niedrig aufgelöste Fotos und Videos in beeindruckend klare Ergebnisse. Mit echter KI-Verarbeitung und präziser Kontrolle über jeden Parameter.</p></section>
+<div class="workspace" id="studio">
+<section class="panel"><div class="panelhead"><h2>Dein Arbeitsbereich</h2><span class="tag">REAL AI ENGINE</span></div>
+<div class="tabs"><button class="tab active" data-kind="image">▧ &nbsp; Foto verbessern</button><button class="tab" data-kind="video">▶ &nbsp; Video verbessern</button></div>
+<div class="drop" id="drop"><div><div class="uploadicon">⇧</div><h3>Datei hier ablegen</h3><p>oder wähle eine Datei von deinem Gerät<br><span id="formats">PNG, JPG, WEBP · max. 1 GB</span></p><span class="browse">Datei auswählen</span></div></div>
+<input id="file" type="file" hidden accept="image/*">
+<div class="fileinfo" id="fileinfo"><span id="filename"></span><span id="filesize"></span></div><div class="preview" id="preview"><span class="label">ORIGINAL</span><img id="previewimg" alt="Vorschau"></div>
+<div class="sectionlabel">Ausgabe konfigurieren</div><div class="selectrow"><div class="field"><label>Upscaling-Faktor</label><select id="scale"><option value="2">2× Auflösung</option><option value="4" selected>4× Auflösung</option><option value="8">8× Auflösung</option></select></div><div class="field"><label>Parameter-Modus</label><select id="mode"><option value="auto">Automatisch</option><option value="manual">Manuell</option></select></div></div>
+<div class="sectionlabel" id="settings">KI-Verbesserung · Manuelle Parameter</div>
+<div id="sliders">
+<div class="slider"><div class="sliderhead"><label>Fix Compression</label><span class="val" id="v-compression">42</span></div><input type="range" min="0" max="100" value="42" id="compression"></div>
+<div class="slider"><div class="sliderhead"><label>Improve Detail</label><span class="val" id="v-detail">95</span></div><input type="range" min="0" max="100" value="95" id="detail"></div>
+<div class="slider"><div class="sliderhead"><label>Sharpen</label><span class="val" id="v-sharpen">95</span></div><input type="range" min="0" max="100" value="95" id="sharpen"></div>
+<div class="slider"><div class="sliderhead"><label>Reduce Noise</label><span class="val" id="v-denoise">94</span></div><input type="range" min="0" max="100" value="94" id="denoise"></div>
+<div class="slider"><div class="sliderhead"><label>Deblur</label><span class="val" id="v-deblur">8</span></div><input type="range" min="0" max="100" value="8" id="deblur"></div>
+<div class="slider"><div class="sliderhead"><label>Anti-Alias / Edge Smooth</label><span class="val" id="v-antialias">55</span></div><input type="range" min="0" max="100" value="55" id="antialias"></div>
+<div class="slider"><div class="sliderhead"><label>Add Noise / Film Grain</label><span class="val" id="v-grain">0</span></div><input type="range" min="0" max="100" value="0" id="grain"></div>
+<div class="slider"><div class="sliderhead"><label>Recover Detail</label><span class="val" id="v-recover">86</span></div><input type="range" min="0" max="100" value="86" id="recover"></div></div>
+<div class="actions"><button class="primary" id="start" disabled>✦ &nbsp; KI-Upscaling starten</button><button class="secondary" id="reset">Zurücksetzen</button></div>
+<div class="progressbox" id="progress"><div class="progresshead"><b id="progressTitle">Verarbeitung</b><span id="percent">0%</span></div><div class="progressbar"><div class="progressfill" id="bar"></div></div><div class="msg" id="message">Wird vorbereitet …</div></div>
+<div class="result" id="result"><strong>✓ Upscaling erfolgreich abgeschlossen</strong><br><span style="font-size:11px;color:#a7c7b9">Deine verarbeitete Datei ist bereit.</span><br><a id="download" href="#">Ergebnis herunterladen ↓</a></div>
+<p class="note">Hinweis: KI-Upscaling kann Details rekonstruieren, die im Original nicht mehr vorhanden sind. Prüfe bei Gesichtern und Texten das Ergebnis sorgfältig.</p>
+</section>
+<aside>
+<div class="panel"><div class="panelhead"><h2>Engine & Verarbeitung</h2><span class="tag">LIVE STATUS</span></div>
+<div style="padding:15px;background:#0d121b;border:1px solid #252e40;border-radius:12px"><div style="font-size:11px;color:#8793a8">AKTIVE KI-ENGINE</div><div style="font:600 18px 'Space Grotesk';margin:7px 0">Real-ESRGAN <span style="color:#7f9cff">×4</span></div><div style="font-size:11px;color:#7f8a9e">Neural super-resolution · Frame-by-frame video</div></div>
+<div class="sectionlabel">Verarbeitungs-Pipeline</div>
+<div style="display:grid;gap:10px">
+<div class="feature"><i>01 / INPUT</i><b>Datei-Analyse</b><span>Format, Auflösung und Frames werden eingelesen.</span></div>
+<div class="feature"><i>02 / AI CORE</i><b>Neural Upscaling</b><span>Real-ESRGAN rekonstruiert hochauflösende Bilddetails.</span></div>
+<div class="feature"><i>03 / TUNING</i><b>Parameter anwenden</b><span>Entrauschen, Schärfen und Detailkorrektur.</span></div>
+<div class="feature"><i>04 / EXPORT</i><b>Render & Download</b><span>Bildexport oder Video-Render mit Audio-Muxing.</span></div></div>
+<div class="sectionlabel">System-Check</div><div id="systemcheck" style="font-size:12px;color:#909bad;line-height:2">Prüfe Backend …</div>
+</div>
+<div class="featurestrip" id="features"><div class="feature"><i>◈</i><b>Foto & Video</b><span>Ein Studio für beide Medientypen.</span></div><div class="feature"><i>⌘</i><b>Volle Kontrolle</b><span>Manuelle Regler für den Look.</span></div><div class="feature"><i>↗</i><b>Bis 8×</b><span>Mehr Ausgabeauflösung.</span></div></div>
+</aside></div></main>
+<script>
+const $=id=>document.getElementById(id);let kind='image',selected=null,poll=null;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));kind=b.dataset.kind;selected=null;$('file').value='';$('file').accept=kind==='image'?'image/*':'video/*';$('formats').textContent=kind==='image'?'PNG, JPG, WEBP · max. 1 GB':'MP4, MOV, MKV, WEBM · max. 1 GB';$('fileinfo').style.display='none';$('preview').style.display='none';$('start').disabled=true;$('result').style.display='none';});
+document.querySelectorAll('input[type=range]').forEach(x=>x.oninput=()=> $('v-'+x.id).textContent=x.value);
+$('mode').onchange=()=>{$('sliders').style.opacity=$('mode').value==='auto'?'.58':'1';};
+function pick(f){if(!f)return;selected=f;$('filename').textContent=f.name;$('filesize').textContent=(f.size/1048576).toFixed(1)+' MB';$('fileinfo').style.display='flex';$('start').disabled=false;$('result').style.display='none';if(kind==='image'){let u=URL.createObjectURL(f);$('previewimg').src=u;$('preview').style.display='block';}else{$('preview').style.display='none';}}
+$('drop').onclick=()=>$('file').click();$('file').onchange=e=>pick(e.target.files[0]);
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');pick(e.dataTransfer.files[0])};
+$('reset').onclick=()=>{document.querySelectorAll('input[type=range]').forEach(x=>{x.value=x.defaultValue;$('v-'+x.id).textContent=x.value});};
+async function check(){try{let r=await fetch('/api/health');let d=await r.json();$('health').textContent=d.gpu_available?'GPU online':'Backend online';$('systemcheck').innerHTML=`<div>● API: <b style="color:#63d6a1">Online</b></div><div>● KI-Engine: <b>${d.engine}</b></div><div>● GPU: <b>${d.gpu_available?d.gpu_name:'Nicht erkannt – CPU-Modus'}</b></div><div>● FFmpeg: <b>${d.ffmpeg?'Verfügbar':'Fehlt'}</b></div>`;}catch(e){$('health').textContent='Backend nicht erreichbar';$('systemcheck').textContent='Backend offline – starte den Server.'}}
+check();
+$('start').onclick=async()=>{if(!selected)return;clearInterval(poll);$('start').disabled=true;$('progress').style.display='block';$('result').style.display='none';$('progressTitle').textContent='KI verarbeitet deine Datei';$('message').textContent='Upload wird vorbereitet …';$('bar').style.width='2%';$('percent').textContent='2%';
+let fd=new FormData();fd.append('file',selected);fd.append('scale',$('scale').value);fd.append('mode',$('mode').value);['compression','detail','sharpen','denoise','deblur','antialias','grain','recover'].forEach(k=>fd.append(k,$(k).value));
+try{let res=await fetch('/api/upscale',{method:'POST',body:fd});let data=await res.json();if(!res.ok)throw Error(data.detail||'Upload fehlgeschlagen');poll=setInterval(async()=>{try{let r=await fetch('/api/jobs/'+data.job_id);let j=await r.json();$('bar').style.width=j.progress+'%';$('percent').textContent=j.progress+'%';$('message').textContent=j.message||j.status;if(j.status==='done'){clearInterval(poll);$('start').disabled=false;$('result').style.display='block';$('download').href=j.download;}if(j.status==='error'){clearInterval(poll);$('start').disabled=false;$('message').textContent='Fehler: '+j.message;}}catch(e){clearInterval(poll);$('start').disabled=false;$('message').textContent=e.message}},1200);
+}catch(e){$('start').disabled=false;$('message').textContent='Fehler: '+e.message;}}
+</script></body></html>
